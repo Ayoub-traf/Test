@@ -1,2 +1,9 @@
 # Test
 
+If(
+    IsBlank(txtVolume.Text) || Value(txtVolume.Text) < ThisItem.VOLUME;
+    Notify("Le volume demandé ne peut pas être inférieur au volume proposé (" & ThisItem.VOLUME & ")"; NotificationType.Error);
+    Patch('Modele PAC Annuel'; LookUp('Modele PAC Annuel'; ID = ThisItem.ID); {Decision: {Value: "Validé"}; VOLUMEDEMANDE: Value(txtVolume.Text); Commentaire: ThisItem.Commentaire; DecidePar: User().Email; DateDecision: Now()});;
+    Patch(colPACA; ThisItem; {Decision: {Value: "Validé"}; VOLUMEDEMANDE: Value(txtVolume.Text); DecidePar: User().Email; DateDecision: Now()});;
+    Notify("Volume validé"; NotificationType.Success)
+)
