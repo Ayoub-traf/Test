@@ -1,4 +1,4 @@
 # Test
 
 
-if(empty(items('Appliquer_à_chacun')?['DTAPPLI']), null, if(contains(string(items('Appliquer_à_chacun')?['DTAPPLI']), '/'), concat(substring(string(items('Appliquer_à_chacun')?['DTAPPLI']), 6, 4), '-', substring(string(items('Appliquer_à_chacun')?['DTAPPLI']), 3, 2), '-', substring(string(items('Appliquer_à_chacun')?['DTAPPLI']), 0, 2)), if(contains(string(items('Appliquer_à_chacun')?['DTAPPLI']), '-'), items('Appliquer_à_chacun')?['DTAPPLI'], addDays('1899-12-30', int(items('Appliquer_à_chacun')?['DTAPPLI']), 'yyyy-MM-dd'))))
+concat('_api/web/lists/getbytitle(''Model PAC Annuel'')/items?$select=Id&$top=1&$filter=', uriComponent(concat('ENTITE eq ''', replace(string(items('Apply_to_each')?['ENTITE']), '''', ''''''), ''' and SEGMENT eq ''', replace(string(items('Apply_to_each')?['SEGMENT']), '''', ''''''), ''' and CONTROLE eq ''', replace(string(items('Apply_to_each')?['CONTROLE']), '''', ''''''), ''' and Campagne eq ''', replace(string(items('Apply_to_each')?['CAMPAGNE']), '''', ''''''), '''')))
