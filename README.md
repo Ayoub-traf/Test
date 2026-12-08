@@ -1,2 +1,2 @@
-ClearCollect(colFiltreSegA; {Seg: "Tous les segments"});;
-Collect(colFiltreSegA; colSegDem)
+ClearCollect(colSegAff; colSegDem);;
+Reset(cbSegAjout)
