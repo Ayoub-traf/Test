@@ -1,4 +1,23 @@
 # Test
 
 
-concat('_api/web/lists/getbytitle(''Model PAC Annuel'')/items?$select=Id&$top=1&$filter=', uriComponent(concat('field_4 eq ''', replace(string(items('Apply_to_each')?['ENTITE']), '''', ''''''), ''' and field_2 eq ''', replace(string(items('Apply_to_each')?['SEGMENT']), '''', ''''''), ''' and field_1 eq ''', replace(string(items('Apply_to_each')?['CONTROLE']), '''', ''''''), ''' and Campagne eq ''', replace(string(items('Apply_to_each')?['CAMPAGNE']), '''', ''''''), '''')))
+ClearCollect(colSuiviSeg; ForAll(Sort(Distinct(colPAC; SEGMENT); Value); {Seg: Value}));;
+ClearCollect(colSuiviETB; ForAll(Sort(Distinct(colPAC; ENTITE); Value); {Nom: Value}));;
+ClearCollect(
+    colMat;
+    Ungroup(
+        ForAll(
+            colSuiviSeg As s;
+            ForAll(
+                colSuiviETB As e;
+                {
+                    Seg: s.Seg;
+                    Nom: e.Nom;
+                    Total: CountRows(Filter(colPAC; SEGMENT = s.Seg; ENTITE = e.Nom));
+                    Valides: CountRows(Filter(colPAC; SEGMENT = s.Seg; ENTITE = e.Nom; Decision.Value = "Validé"))
+                }
+            )
+        );
+        "Value"
+    )
+)
