@@ -1,1 +1,25 @@
-Min(80; RoundDown(galEntetes.Width / Max(1; CountRows(Filter(colSuiviETB; ddSuiviETB.Selected.Nom = "Tous les établissements" || Nom = ddSuiviETB.Selected.Nom))); 0))
+"select": {
+  "CDBQ": "@item()?['Title']",
+  "ENTITE": "@item()?['field_1']",
+  "SEGMENT": "@item()?['field_2']",
+  "CONTROLE": "@item()?['field_3']",
+  "ORIGINE": "@item()?['field_4']",
+  "LOD": "@item()?['LOD']",
+  "DTAPPLI": "@item()?['DTAPPLI']",
+  "IDCTRTLOCTXT": "@item()?['IDCTRTLOCTXT']",
+  "Nb_Echantillons": "@item()?['Nb_Echantillons']",
+  "IDTIER": "@item()?['field_6']",
+  "LBTIER": "@item()?['field_7']",
+  "DTENGT": "@item()?['field_11']",
+  "MTPCCVE": "@item()?['field_9']",
+  "MTPCCVE_NO": "@item()?['field_10']",
+  "CODE": "@item()?['field_5']",
+  "Datededebut": "@item()?['Datededebut']",
+  "Datedefin": "@item()?['Datedefin']",
+  "Campagne": "@item()?['Campagne']",
+  "Decision": "@item()?['Decision']?['Value']",
+  "Commentaire": "@item()?['Commentaire']",
+  "DecidePar": "@item()?['DecidePar']",
+  "DateDecision": "@if(empty(item()?['DateDecision']), '', formatDateTime(item()?['DateDecision'], 'dd/MM/yyyy'))",
+  "Remplacer": "@item()?['Remplacer']?['Value']"
+}
