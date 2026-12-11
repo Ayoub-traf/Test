@@ -1,25 +1,11 @@
-"select": {
-  "CDBQ": "@item()?['Title']",
-  "ENTITE": "@item()?['field_1']",
-  "SEGMENT": "@item()?['field_2']",
-  "CONTROLE": "@item()?['field_3']",
-  "ORIGINE": "@item()?['field_4']",
-  "LOD": "@item()?['LOD']",
-  "DTAPPLI": "@item()?['DTAPPLI']",
-  "IDCTRTLOCTXT": "@item()?['IDCTRTLOCTXT']",
-  "Nb_Echantillons": "@item()?['Nb_Echantillons']",
-  "IDTIER": "@item()?['field_6']",
-  "LBTIER": "@item()?['field_7']",
-  "DTENGT": "@item()?['field_11']",
-  "MTPCCVE": "@item()?['field_9']",
-  "MTPCCVE_NO": "@item()?['field_10']",
-  "CODE": "@item()?['field_5']",
-  "Datededebut": "@item()?['Datededebut']",
-  "Datedefin": "@item()?['Datedefin']",
-  "Campagne": "@item()?['Campagne']",
-  "Decision": "@item()?['Decision']?['Value']",
-  "Commentaire": "@item()?['Commentaire']",
-  "DecidePar": "@item()?['DecidePar']",
-  "DateDecision": "@if(empty(item()?['DateDecision']), '', formatDateTime(item()?['DateDecision'], 'dd/MM/yyyy'))",
-  "Remplacer": "@item()?['Remplacer']?['Value']"
-}
+If(
+    IsBlank(txtVolume_1.Text) || !IsNumeric(txtVolume_1.Text);
+    Notify("Saisissez un volume demandé"; NotificationType.Error);
+    Value(txtVolume_1.Text) < ThisItem.VOLUME;
+    Notify("Le volume saisi (" & Value(txtVolume_1.Text) & ") est inférieur au volume proposé (" & ThisItem.VOLUME & ")"; NotificationType.Error);
+    Value(txtVolume_1.Text) > ThisItem.VOLUME && IsBlank(Trim(ThisItem.Commentaire));
+    Notify("Un commentaire est obligatoire quand le volume demandé dépasse le volume proposé"; NotificationType.Error);
+    Patch('Model PAC Annuel'; LookUp('Model PAC Annuel'; ID = ThisItem.ID); {Decision: {Value: "Validé"}; VOLUMEDEMANDE: Value(txtVolume_1.Text); Commentaire: ThisItem.Commentaire; DecidePar: User().Email; DateDecision: Now()});;
+    Patch(colPACA; ThisItem; {Decision: {Value: "Validé"}; VOLUMEDEMANDE: Value(txtVolume_1.Text); Commentaire: ThisItem.Commentaire; DecidePar: User().Email; DateDecision: Now()});;
+    Notify("Volume validé"; NotificationType.Success)
+)
