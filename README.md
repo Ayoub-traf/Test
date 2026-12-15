@@ -1,16 +1,21 @@
-
 Notify("Export en cours…"; NotificationType.Information);;
 Set(
-    varLienSuiviA;
+    varLienSuiviT;
     ExportSuiviCSV.Run(
-        "Suivi_Annuel";
+        "Suivi_Trimestriel";
         JSON(
             ForAll(
-                Filter(colMatA; Compl > 0);
-                {Etablissement: Nom; Segment: Seg; Complement_demande: Compl}
+                Filter(colMat; Total > 0);
+                {
+                    Etablissement: Nom;
+                    Segment: Seg;
+                    Echantillons_prevus: Total;
+                    Echantillons_valides: Valides;
+                    Taux_validation_pct: Round(Valides / Total * 100; 0)
+                }
             );
             JSONFormat.Compact
         )
     ).lien
 );;
-Launch(varLienSuiviA & "?download=1")
+Launch(varLienSuiviT & "?download=1")
